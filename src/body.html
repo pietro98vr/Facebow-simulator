@@ -1,0 +1,61 @@
+<body class="loading">
+<header>
+  <h1>Laboratorio <span>didattico</span></h1>
+  <div class="tabs" role="group" aria-label="Simulazione"><button id="tabarc">Come funziona un arco facciale</button><button id="tabdvo">DVO</button><button id="tabpro" class="hide">Protrusiva</button></div>
+  <nav aria-label="Passaggi" id="steps"><ol class="steps">
+    <li><button data-s="1"><b>1</b>Paziente</button></li>
+    <li><button data-s="2"><b>2</b>Montaggio</button></li>
+    <li><button data-s="3"><b>3</b>Rialzo</button></li>
+  </ol></nav>
+  <nav aria-label="Passaggi dell'arco facciale" id="arcsteps" class="hide"><ol class="steps"></ol></nav>
+  <div class="tools"><button class="btn" id="lang" lang="en" aria-label="English version">EN</button><button class="btn" id="reset">Azzera</button></div>
+</header>
+<p id="wait">Caricamento</p>
+<main>
+  <section class="stage" id="stage"><svg id="sv" preserveAspectRatio="xMidYMid meet" role="img">
+    <defs><pattern id="mm" patternUnits="userSpaceOnUse"><path fill="none" stroke="#EDF0F5" stroke-width="1.5"/></pattern></defs>
+    <rect id="grid" x="-3000" y="-3000" width="7000" height="7000" fill="url(#mm)"/>
+    <image id="sk" preserveAspectRatio="none"/><g id="draw"></g></svg></section>
+  <section class="rail" id="rail" aria-label="Risultati e comandi">
+    <div class="view" id="view">
+      <div data-show="1"><p class="big"><span id="dist"></span><i data-info="dist"></i></p><p class="say strong">tra l'asse del paziente e quello di un articolatore medio.</p></div>
+      <h2 data-show="2">Montaggio del modello <i data-info="mode"></i></h2>
+      <h2 data-show="3">Errore ai denti <i data-info="worst"></i></h2>
+      <h2 data-show="4">Errore in protrusiva <i data-info="diff"></i></h2>
+      <fieldset data-show="2 3 4" aria-label="Montaggio del modello superiore" id="rows"></fieldset>
+      <div class="scale" data-show="3 4" aria-hidden="true"><s style="left:10%">0,3</s><s style="left:16.7%">0,5</s><s>3 mm</s></div>
+      <div class="fan" data-show="4"><svg id="fansv" viewBox="0 0 132 118" aria-hidden="true"></svg>
+        <div><b>Guida rispetto ai denti <i data-info="rel"></i></b><p class="a">in articolatore <span id="fana"></span></p><p class="p">in bocca <span id="fanp"></span></p></div></div>
+      <h2 data-show="5 6 7 8 9 10 11 12 13 14"><span id="arct"></span><button type="button" class="i" id="arci" data-i="s5" aria-expanded="false">i</button></h2>
+      <p class="say" id="say"></p>
+      <div class="pairs" id="pairs" data-show="5 6 7 8 9 10 11 12 13 14" role="group" aria-label="Corrispondenze tra paziente, arco e articolatore"></div>
+      <div class="lead" id="slot1" data-show="1"></div>
+      <div class="ctl lead" data-show="3"><label for="h">Rialzo agli incisivi</label><output id="hv"></output>
+        <input id="h" type="range" min="0" max="10" step="0.5"></div>
+      <div class="lead" data-show="4"><div class="ctl pz"><label for="gp">Tragitto condilare</label><output id="gpv"></output>
+        <input id="gp" type="range" min="20" max="50" step="1"></div>
+        <div class="chkrow"><label class="chk"><input type="checkbox" id="rec">Registrazione di protrusiva</label><i data-info="rec"></i></div></div>
+    </div>
+    <div class="nav"><button class="btn" id="open" aria-controls="sheet" aria-expanded="false">Parametri avanzati</button><button class="btn primary" id="go"></button></div>
+    <div class="sheet" id="sheet" role="group" aria-label="Parametri avanzati" hidden>
+      <div class="sh"><h2>Parametri avanzati</h2><button class="btn" id="shut">Chiudi</button></div>
+      <div class="ctl" data-show="4"><label for="d">Protrusione agli incisivi</label><output id="dv"></output>
+        <input id="d" type="range" min="0" max="8" step="0.5"></div>
+      <div class="ctl" data-show="4"><label for="ig">Guida incisale</label><output id="igv"></output>
+        <input id="ig" type="range" min="0" max="20" step="1"></div>
+      <div id="slot2"><div class="ctl pz" id="apc"><label for="ap">Angolo di Balkwill</label><output id="apv"></output>
+        <div class="tick" id="tick"><input id="ap" type="range" min="13" max="28" step="1"><span aria-hidden="true" id="tickv"></span></div></div></div>
+      <div class="ctl"><label for="aa">Angolo dell'articolatore</label><output id="aav"></output>
+        <input id="aa" type="range" min="13" max="28" step="1"></div>
+      <div class="ctl pz"><label for="R">Distanza asse-incisivi</label><output id="Rv"></output>
+        <input id="R" type="range" min="88" max="112" step="1"></div>
+      <div class="chkrow" data-show="1"><label class="chk"><input type="checkbox" id="over">Mostra l'articolatore medio</label><i data-info="over"></i></div>
+      <div id="nums"></div>
+      <p class="note" id="thr" data-show="2"></p>
+      <div id="fig" data-show="3 4"></div>
+    </div>
+  </section>
+</main>
+<footer><span>Dott. Pietro Montagna, DDS, MSc. Professore a contratto di Protesi dentaria, Università di Verona</span><span>© 2026 Pietro Montagna</span></footer>
+<div id="live" class="sr" role="status"></div>
+<div id="tip" role="dialog" aria-labelledby="tipt" tabindex="-1" hidden><b id="tipt"></b><p id="tipp"></p></div>
